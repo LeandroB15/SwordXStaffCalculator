@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sword x Staff Calculator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #1a1a2e; color: #e0e0e0; font-family: 'Segoe UI', sans-serif; min-height: 100vh; }
+    h1 { text-align: center; padding: 20px; font-size: 1.8rem; color: #7eb8f7; }
+    .container { display: flex; gap: 16px; padding: 0 20px 20px; max-width: 1200px; margin: 0 auto; }
+    .panel-inputs { background: #16213e; border-radius: 12px; padding: 16px; width: 300px; flex-shrink: 0; }
+    .panel-results { background: #16213e; border-radius: 12px; padding: 16px; flex: 1; }
+    .section-label { color: #7eb8f7; font-size: 0.8rem; font-weight: bold; margin: 12px 0 4px; text-transform: uppercase; }
+    .field { display: flex; justify-content: space-between; align-items: center; margin: 4px 0; }
+    .field label { font-size: 0.88rem; color: #ccc; }
+    .field input { width: 110px; background: #0f3460; border: 1px solid #2a4a7f; border-radius: 6px; color: #fff;
+                   padding: 4px 8px; font-size: 0.88rem; text-align: right; }
+    .field input:focus { outline: none; border-color: #7eb8f7; }
+    button#calcular { width: 100%; margin-top: 16px; padding: 12px; background: #0f3460; color: #7eb8f7;
+                      border: 2px solid #7eb8f7; border-radius: 8px; font-size: 1rem; font-weight: bold;
+                      cursor: pointer; transition: background 0.2s; }
+    button#calcular:hover { background: #1a4a8a; }
+    button#copiar { margin-top: 8px; padding: 6px 14px; background: #0f3460; color: #aaa;
+                    border: 1px solid #2a4a7f; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+    button#copiar:hover { color: #fff; }
+    #resultado { white-space: pre; font-family: 'Courier New', monospace; font-size: 0.82rem;
+                 line-height: 1.6; background: #0d1b2a; border-radius: 8px; padding: 16px;
+                 min-height: 400px; overflow-y: auto; max-height: 75vh; }
+    h2.res-title { font-size: 1rem; color: #7eb8f7; margin-bottom: 10px; }
+    @media (max-width: 700px) {
+      .container { flex-direction: column; }
+      .panel-inputs { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<h1>⚔️ Sword x Staff Calculator</h1>
+<div class="container">
+  <div class="panel-inputs">
+    <div class="section-label">── Personaje ──</div>
+    <div class="field"><label>Nivel</label><input id="Nivel" type="number" value="121"></div>
+    <div class="field"><label>EXP actual</label><input id="EXP_actual" type="number" value="250000"></div>
+    <div class="field"><label>EXP/h</label><input id="EXP_h" type="number" value="68969"></div>
+
+    <div class="section-label">── Equipo ──</div>
+    <div class="field"><label>Arma</label><input id="Arma" type="number" value="119"></div>
+    <div class="field"><label>Guantes</label><input id="Guantes" type="number" value="115"></div>
+    <div class="field"><label>Casco</label><input id="Casco" type="number" value="115"></div>
+    <div class="field"><label>Armadura</label><input id="Armadura" type="number" value="115"></div>
+    <div class="field"><label>Botas</label><input id="Botas" type="number" value="116"></div>
+
+    <div class="section-label">── Puntos ──</div>
+    <div class="field"><label>Skills</label><input id="Skills" type="number" value="107"></div>
+    <div class="field"><label>Fantomon</label><input id="Fantomon" type="number" value="43"></div>
+    <div class="field"><label>Reliquias</label><input id="Reliquias" type="number" value="34"></div>
+
+    <div class="section-label">── Recursos actuales ──</div>
+    <div class="field"><label>Oro</label><input id="Oro" type="number" value="0"></div>
+    <div class="field"><label>Mineral</label><input id="Mineral" type="number" value="0"></div>
+    <div class="field"><label>Esencia</label><input id="Esencia" type="number" value="0"></div>
+    <div class="field"><label>Golosinas</label><input id="Golosinas" type="number" value="0"></div>
+    <div class="field"><label>Arena gris</label><input id="Arena_gris" type="number" value="0"></div>
+
+    <div class="section-label">── Producción/h carro ──</div>
+    <div class="field"><label>Oro/h</label><input id="Oro_h" type="number" value="9384"></div>
+    <div class="field"><label>Mineral/h</label><input id="Mineral_h" type="number" value="1014"></div>
+    <div class="field"><label>Esencia/h</label><input id="Esencia_h" type="number" value="988"></div>
+    <div class="field"><label>Arena/h</label><input id="Arena_h" type="number" value="803"></div>
+    <div class="field"><label>Golosinas/h</label><input id="Golosinas_h" type="number" value="68"></div>
+
+    <div class="section-label">── Tiempo restante ──</div>
+    <div class="field"><label>Días</label><input id="Dias" type="number" value="4"></div>
+    <div class="field"><label>Horas</label><input id="Horas" type="number" value="19"></div>
+
+    <div class="section-label">── Reino de Materiales ──</div>
+    <div class="field"><label>Dawnium</label><input id="Dawnium" type="number" value="18000"></div>
+
+    <div class="section-label">── Exploración ──</div>
+    <div class="field"><label>Energía actual</label><input id="Energia_actual" type="number" value="300"></div>
+
+    <button id="calcular" onclick="calcular()">Calcular</button>
+  </div>
+
+  <div class="panel-results">
+    <h2 class="res-title">Resultados</h2>
+    <div id="resultado">Completá los datos y presioná Calcular.</div>
+    <button id="copiar" onclick="copiarResultados()">📋 Copiar resultados</button>
+  </div>
+</div>
+<script>
+// ============================================================
+// CONSTANTS
+// ============================================================
+const POINTS_PER_CHARACTER = 100;
+const POINTS_PER_EQUIPMENT = 38;
+const POINTS_PER_SKILL     = 13;
+const POINTS_PER_PHANTOMON = 14;
+const POINTS_PER_RELIC     = 57;
+
+const CURRENT_SEASON_MAX_LEVEL = 135;
+const EXP_BASE_LEVEL  = 122;
+const EXP_BASE_COST   = 1830000;
+const EXP_INCREMENT   = 10000;
+
+const TARGETS = { 72:6200, 88:7800, 104:9400, 128:11800, 152:14200, 176:16800, 200:19500 };
+
+const MILESTONES = [
+  { stars:72,  pts:6200,  reward:"2x Dungeons +2%",  tag:"" },
+  { stars:88,  pts:7800,  reward:"Gem Drop +5%",      tag:"" },
+  { stars:104, pts:9400,  reward:"EXP Gain +2%",      tag:"⭐ LLEGADA BÁSICA" },
+  { stars:128, pts:11800, reward:"Ascensión +3%",     tag:"✅ RECOMENDADO F2P" },
+  { stars:152, pts:14200, reward:"Gem Drop +5%",      tag:"" },
+  { stars:176, pts:16800, reward:"2x Dungeons +2%",  tag:"" },
+  { stars:200, pts:19500, reward:"EXP Gain +2%",      tag:"🐋 RECOMENDADO BALLENAS" },
+];
+
+const EQUIP_COST_MINERAL   = 10600;
+const EQUIP_COST_GOLD      = 21300;
+const SKILL_COST_ESSENCE   = 6840;
+const PHANTOM_COST_CANDY_EXP = 32000;
+const CANDY_GREY_EXP       = 50;
+const RELIC_COST_ARENA_BLUE = 3680;
+const RELIC_COST_GOLD      = 33000;
+const ARENA_GREY_TO_BLUE   = 5;
+
+const KINGDOM_PURCHASE_COSTS       = [60,60,100,100,150,150,200,200,250,250];
+const KINGDOM_USES_PER_PURCHASE    = 5;
+const KINGDOM_AVG_PER_USE          = 550;
+const KINGDOM_MAX_PURCHASES_PER_DAY = 10;
+
+const ENERGY_REGEN_PER_HOUR = 5;
+const ENERGY_MAX            = 300;
+const ENERGY_COST_PER_MINE  = 5;
+const EXPLORE_AVG = { mineral:920, arena_gris:764, essence:900, gold:900 };
+
+// ============================================================
+// FORMULAS
+// ============================================================
+function expRequiredForLevel(level) {
+  return EXP_BASE_COST + (level - EXP_BASE_LEVEL) * EXP_INCREMENT;
+}
+
+function characterPoints(level, expActual) {
+  const season = Math.max(level - 100, 0);
+  const base   = season * POINTS_PER_CHARACTER;
+  const expNeeded = expRequiredForLevel(level);
+  let extra = expNeeded > 0 ? Math.floor((expActual / expNeeded) * 99) : 0;
+  extra = Math.min(extra, 99);
+  return base + extra;
+}
+
+function equipmentLevel(weapon, gloves, helmet, armor, boots) {
+  return Math.max(weapon-100,0)+Math.max(gloves-100,0)+Math.max(helmet-100,0)
+        +Math.max(armor-100,0)+Math.max(boots-100,0);
+}
+
+function hoursRemaining(days, hours) { return days * 24 + hours; }
+
+function projectedLevel(player) {
+  let expAcum = player.exp_progress + hoursRemaining(player.days_left, player.hours_left) * player.exp_per_hour;
+  let nivel   = player.level;
+  while (true) {
+    const costo = expRequiredForLevel(nivel);
+    if (expAcum >= costo) {
+      expAcum -= costo;
+      nivel++;
+      if (nivel >= CURRENT_SEASON_MAX_LEVEL) { nivel = CURRENT_SEASON_MAX_LEVEL; expAcum = 0; break; }
+    } else break;
+  }
+  const costoActual = expRequiredForLevel(nivel);
+  const pct = costoActual > 0 ? Math.floor(expAcum / costoActual * 100) : 0;
+  return [nivel, pct];
+}
+
+function cultivation(p) {
+  const eq = equipmentLevel(p.weapon, p.gloves, p.helmet, p.armor, p.boots);
+  return characterPoints(p.level, p.exp_progress)
+       + eq * POINTS_PER_EQUIPMENT
+       + p.skill_points  * POINTS_PER_SKILL
+       + p.phantom_points * POINTS_PER_PHANTOMON
+       + p.relic_points  * POINTS_PER_RELIC;
+}
+
+function projectedCultivation(player) {
+  const [nf, ef] = projectedLevel(player);
+  const pf = Object.assign({}, player, { level: nf, exp_progress: ef, days_left: 0, hours_left: 0 });
+  return cultivation(pf);
+}
+// ============================================================
+// OPTIMIZER
+// ============================================================
+function recursosFInales(player) {
+  const h = hoursRemaining(player.days_left, player.hours_left);
+  return {
+    gold:       player.gold       + h * player.gold_per_hour,
+    mineral:    player.mineral    + h * player.mineral_per_hour,
+    essence:    player.essence    + h * player.essence_per_hour,
+    candy:      player.candy      + h * player.candy_per_hour,
+    arena_gris: player.arena_gris + h * player.arena_per_hour,
+  };
+}
+
+function energiaTotal(energiaActual, dias, horas) {
+  return Math.min(energiaActual, ENERGY_MAX) + (dias * 24 + horas) * ENERGY_REGEN_PER_HOUR;
+}
+
+function costoReinoDiario(compras) {
+  let total = 0;
+  for (let i = 0; i < Math.min(compras, KINGDOM_PURCHASE_COSTS.length); i++)
+    total += KINGDOM_PURCHASE_COSTS[i];
+  return total;
+}
+
+function recursoReinoDiario(compras) { return compras * KINGDOM_USES_PER_PURCHASE * KINGDOM_AVG_PER_USE; }
+function recursoReinoTotal(compras, dias) { return recursoReinoDiario(compras) * dias; }
+
+function nivelesPosiblesConOroCompartido(r) {
+  const eq = Math.min(Math.floor(r.mineral / EQUIP_COST_MINERAL), Math.floor(r.gold / EQUIP_COST_GOLD));
+  const goldRestante = r.gold - eq * EQUIP_COST_GOLD;
+  const arenaAzul = Math.floor(r.arena_gris / ARENA_GREY_TO_BLUE);
+  const re = Math.min(Math.floor(arenaAzul / RELIC_COST_ARENA_BLUE), Math.floor(goldRestante / RELIC_COST_GOLD));
+  const sk = Math.floor(r.essence / SKILL_COST_ESSENCE);
+  const ph = Math.floor((r.candy * CANDY_GREY_EXP) / PHANTOM_COST_CANDY_EXP);
+  return { eq, sk, ph, re };
+}
+
+function cultivoExtraPorMejora(tipo, niveles) {
+  if (tipo === "equipo")  return niveles * POINTS_PER_EQUIPMENT;
+  if (tipo === "skill")   return niveles * POINTS_PER_SKILL;
+  if (tipo === "phantom") return niveles * POINTS_PER_PHANTOMON;
+  if (tipo === "relic")   return niveles * POINTS_PER_RELIC;
+  return 0;
+}
+
+function cultivoMejoras(r) {
+  const { eq, sk, ph, re } = nivelesPosiblesConOroCompartido(r);
+  return cultivoExtraPorMejora("equipo", eq) + cultivoExtraPorMejora("skill", sk)
+       + cultivoExtraPorMejora("phantom", ph) + cultivoExtraPorMejora("relic", re);
+}
+
+function calcularMejoraIncremental(rBase, extras) {
+  const rSin = Object.assign({}, rBase);
+  const rCon = Object.assign({}, rBase);
+  for (const [k, v] of Object.entries(extras)) rCon[k] = (rCon[k] || 0) + v;
+  return cultivoMejoras(rCon) - cultivoMejoras(rSin);
+}
+
+function buscarCombinacionMinima(cultivoFinal, objetivoPts, rBase, dawnium, dias) {
+  let mejor = null;
+  for (let cm = 0; cm <= KINGDOM_MAX_PURCHASES_PER_DAY; cm++)
+  for (let cs = 0; cs <= KINGDOM_MAX_PURCHASES_PER_DAY; cs++)
+  for (let ca = 0; ca <= KINGDOM_MAX_PURCHASES_PER_DAY; ca++) {
+    if (cm===0 && cs===0 && ca===0) continue;
+    const costoDia = costoReinoDiario(cm) + costoReinoDiario(cs) + costoReinoDiario(ca);
+    const dawnTotal = costoDia * dias;
+    if (dawnTotal > dawnium) continue;
+    const extras = {
+      mineral:    recursoReinoTotal(cm, dias),
+      essence:    recursoReinoTotal(cs, dias),
+      arena_gris: recursoReinoTotal(ca, dias),
+    };
+    const cultivoExtra = calcularMejoraIncremental(rBase, extras);
+    if (cultivoFinal + cultivoExtra >= objetivoPts) {
+      if (mejor === null || dawnTotal < mejor[0])
+        mejor = [dawnTotal, cm, cs, ca, cultivoExtra];
+    }
+  }
+  return mejor;
+}
+
+function evaluarRentabilidad(dawniumTotal, dawniumGastado, cultivoGanado, faltan) {
+  const lines = [];
+  const pct = dawniumTotal > 0 ? (dawniumGastado / dawniumTotal * 100) : 0;
+  const rest = dawniumTotal - dawniumGastado;
+  lines.push("── Evaluación de rentabilidad ──");
+  lines.push(`  Dawnium a gastar  : ${fmt(dawniumGastado)}  (${pct.toFixed(1)}% de tu total)`);
+  lines.push(`  Dawnium restante  : ${fmt(rest)}`);
+  lines.push("");
+  if      (pct <= 30) { lines.push("✅ VALE LA PENA: gastás poco dawnium (<30%) y llegás al objetivo."); lines.push("   Te queda suficiente para la próxima temporada."); }
+  else if (pct <= 60) { lines.push("⚠ MODERADO: gastás entre 30-60% de tu dawnium."); lines.push("   Podés hacerlo pero la próxima temporada arrancás más justo."); }
+  else if (pct <= 80) { lines.push("⚠ COSTOSO: gastás más del 60% de tu dawnium."); lines.push("   Considerá si el objetivo realmente vale ese sacrificio."); lines.push("   La próxima temporada arrancás muy limitado."); }
+  else                { lines.push("❌ NO RECOMENDADO: gastás más del 80% de tu dawnium."); lines.push("   La recompensa del objetivo probablemente NO compensa"); lines.push("   arrancar la próxima temporada casi sin dawnium."); lines.push("   💡 Mejor guardá para la próxima y arrancás más fuerte."); }
+  return lines;
+}
+function recomendar(player, objetivo, dawnium, energiaActual) {
+  const cultivoFinal = projectedCultivation(player);
+  const objetivoPts  = TARGETS[objetivo] || 11800;
+  const faltan       = objetivoPts - cultivoFinal;
+  const recursos     = recursosFInales(player);
+  const dias         = player.days_left;
+  const horas        = player.hours_left;
+  const lines        = [];
+
+  const { eq: eqPos, sk: skPos, ph: phPos, re: rePos } = nivelesPosiblesConOroCompartido(recursos);
+  const extraEq = cultivoExtraPorMejora("equipo",  eqPos);
+  const extraSk = cultivoExtraPorMejora("skill",   skPos);
+  const extraPh = cultivoExtraPorMejora("phantom", phPos);
+  const extraRe = cultivoExtraPorMejora("relic",   rePos);
+  const cultivoMaxCarro = cultivoFinal + extraEq + extraSk + extraPh + extraRe;
+
+  if (faltan <= 0) {
+    lines.push(`✅ Ya llegás a ${objetivo}★ sin hacer nada más.`);
+    lines.push("   Guardá tus recursos para la próxima temporada.");
+    return lines;
+  }
+
+  lines.push("── Mejoras posibles solo con carro ──");
+  lines.push(`  Equipo  : +${eqPos} niveles → +${extraEq} pts`);
+  lines.push(`  Skills  : +${skPos} niveles → +${extraSk} pts`);
+  lines.push(`  Phantom : +${phPos} niveles → +${extraPh} pts`);
+  lines.push(`  Reliq.  : +${rePos} niveles → +${extraRe} pts`);
+  lines.push("");
+
+  if (cultivoMaxCarro >= objetivoPts) {
+    lines.push(`✅ Podés llegar a ${objetivo}★ sin gastar dawnium ni energía:`);
+    lines.push("");
+    const mejoras = [["equipo",eqPos,extraEq],["skill",skPos,extraSk],["phantom",phPos,extraPh],["relic",rePos,extraRe]];
+    mejoras.sort((a,b) => b[2]-a[2]);
+    const nombres  = { equipo:"Equipo", skill:"Skills", phantom:"Fantomon", relic:"Reliquias" };
+    const ptsNiv   = { equipo:POINTS_PER_EQUIPMENT, skill:POINTS_PER_SKILL, phantom:POINTS_PER_PHANTOMON, relic:POINTS_PER_RELIC };
+    let acum = cultivoFinal;
+    for (const [tipo, niveles] of mejoras) {
+      if (acum >= objetivoPts || niveles === 0) continue;
+      const usar = Math.min(niveles, Math.ceil((objetivoPts - acum) / ptsNiv[tipo]));
+      const pts  = cultivoExtraPorMejora(tipo, usar);
+      lines.push(`  🔹 ${nombres[tipo]}: subí ${usar} niveles (+${pts} pts)`);
+      acum += pts;
+    }
+    lines.push("");
+    lines.push("💡 Priorizá las mejoras de arriba para llegar con el mínimo gasto.");
+    return lines;
+  }
+
+  lines.push(`❌ Solo con el carro no llegás. Máximo: ${fmt(cultivoMaxCarro)} pts`);
+  lines.push("");
+
+  const recursosCExp = Object.assign({}, recursos);
+  const energiaTot   = energiaTotal(energiaActual, dias, horas);
+  const usosTot      = Math.floor(energiaTot / ENERGY_COST_PER_MINE);
+  const usosPorRecurso = Math.floor(usosTot / 3);
+  for (const rkey of ["mineral", "essence", "arena_gris"])
+    recursosCExp[rkey] += usosPorRecurso * (EXPLORE_AVG[rkey] || 0);
+
+  const { eq: eq2, sk: sk2, ph: ph2, re: re2 } = nivelesPosiblesConOroCompartido(recursosCExp);
+  const cultivoConExp = cultivoFinal
+    + cultivoExtraPorMejora("equipo",  eq2)
+    + cultivoExtraPorMejora("skill",   sk2)
+    + cultivoExtraPorMejora("phantom", ph2)
+    + cultivoExtraPorMejora("relic",   re2);
+
+  lines.push(`── Exploración con energía (${usosTot} usos disponibles) ──`);
+  lines.push("  Repartí los usos entre mineral, esencia y arena.");
+  lines.push(`  Cultivo estimado con toda la energía: ${fmt(cultivoConExp)} pts  ${cultivoConExp >= objetivoPts ? "✅ LLEGÁS" : "❌ No alcanza"}`);
+  lines.push("");
+
+  if (cultivoConExp >= objetivoPts) {
+    lines.push("💡 Usá la energía en los recursos que más te faltan y llegás.");
+    return lines;
+  }
+
+  if (dawnium <= 0) {
+    lines.push("── Sin dawnium disponible ──");
+    lines.push("💡 Guardá recursos para la próxima temporada.");
+    return lines;
+  }
+
+  lines.push(`── Reino de materiales (${fmt(dawnium)} dawnium disponibles) ──`);
+  lines.push(`   Costo diario máx (10 compras × 3 reinos) = ${fmt(KINGDOM_PURCHASE_COSTS.reduce((a,b)=>a+b,0)*3)} dawnium/día`);
+  lines.push("");
+
+  const combo = buscarCombinacionMinima(cultivoConExp, objetivoPts, recursosCExp, dawnium, Math.max(1, dias));
+
+  if (combo) {
+    const [dawnGastado, cm, cs, ca, cultivoExtra] = combo;
+    const cultivoTotal  = cultivoConExp + cultivoExtra;
+    const costoDiaTotal = costoReinoDiario(cm) + costoReinoDiario(cs) + costoReinoDiario(ca);
+    lines.push("✅ Combinación óptima encontrada:");
+    lines.push(`  Mineral (Equipo) : ${cm} compras/día`);
+    lines.push(`  Esencia (Skills) : ${cs} compras/día`);
+    lines.push(`  Arena   (Reliq.) : ${ca} compras/día`);
+    lines.push("  ─────────────────────────────");
+    lines.push(`  Costo por día    : ${fmt(costoDiaTotal)} dawnium`);
+    lines.push(`  Costo total      : ${fmt(dawnGastado)} dawnium (${dias} días)`);
+    lines.push(`  Cultivo total    : ${fmt(cultivoTotal)} pts`);
+    lines.push("");
+    lines.push(...evaluarRentabilidad(dawnium, dawnGastado, cultivoExtra, faltan));
+  } else {
+    lines.push(`❌ Ni con todo el dawnium (${fmt(dawnium)}) llegás a ${objetivo}★.`);
+    const extrasMax = { mineral: recursoReinoTotal(10,dias), essence: recursoReinoTotal(10,dias), arena_gris: recursoReinoTotal(10,dias) };
+    const cultivoMax = cultivoConExp + calcularMejoraIncremental(recursosCExp, extrasMax);
+    lines.push(`   Máximo alcanzable: ${fmt(cultivoMax)} pts`);
+    lines.push("💡 Guardá el dawnium para la próxima temporada.");
+  }
+  return lines;
+}
+// ============================================================
+// UI
+// ============================================================
+function fmt(n) { return Math.round(n).toLocaleString("es-AR"); }
+
+function getVal(id) { return parseFloat(document.getElementById(id).value) || 0; }
+
+function calcular() {
+  const player = {
+    level:          getVal("Nivel"),
+    exp_progress:   getVal("EXP_actual"),
+    exp_per_hour:   getVal("EXP_h"),
+    weapon:         getVal("Arma"),
+    gloves:         getVal("Guantes"),
+    helmet:         getVal("Casco"),
+    armor:          getVal("Armadura"),
+    boots:          getVal("Botas"),
+    skill_points:   getVal("Skills"),
+    phantom_points: getVal("Fantomon"),
+    relic_points:   getVal("Reliquias"),
+    gold:           getVal("Oro"),
+    mineral:        getVal("Mineral"),
+    essence:        getVal("Esencia"),
+    candy:          getVal("Golosinas"),
+    arena_gris:     getVal("Arena_gris"),
+    gold_per_hour:  getVal("Oro_h"),
+    mineral_per_hour: getVal("Mineral_h"),
+    essence_per_hour: getVal("Esencia_h"),
+    candy_per_hour:   getVal("Golosinas_h"),
+    arena_per_hour:   getVal("Arena_h"),
+    days_left:  getVal("Dias"),
+    hours_left: getVal("Horas"),
+  };
+
+  const dawnium      = getVal("Dawnium");
+  const energiaActual = getVal("Energia_actual");
+
+  const cultivoActual = cultivation(player);
+  const cultivoFinal  = projectedCultivation(player);
+  const [nivelFinal, expFinal] = projectedLevel(player);
+  const horasRest = hoursRemaining(player.days_left, player.hours_left);
+  const piedra    = player.mineral + horasRest * player.mineral_per_hour;
+  const eq        = equipmentLevel(player.weapon, player.gloves, player.helmet, player.armor, player.boots);
+
+  // Detectar objetivo automático
+  let objetivoSel = 200;
+  for (const m of MILESTONES) { if (cultivoFinal < m.pts) { objetivoSel = m.stars; break; } }
+
+  const recomendaciones = recomendar(player, objetivoSel, dawnium, energiaActual);
+
+  let out = "";
+
+  out += "===== CULTIVO =====\n\n";
+  out += `  Actual :  ${fmt(cultivoActual)}  (${Math.floor(cultivoActual/100)}★)\n`;
+  out += `  Final  :  ${fmt(cultivoFinal)}  (${Math.floor(cultivoFinal/100)}★)\n`;
+  out += `  Nivel  :  ${nivelFinal} (${expFinal}% EXP)\n`;
+  out += `  Piedra :  ${fmt(piedra)}\n\n`;
+
+  out += "===== DESGLOSE =====\n\n";
+  out += `  Personaje : ${fmt(characterPoints(player.level, player.exp_progress))}\n`;
+  out += `  Equipo    : ${fmt(eq * POINTS_PER_EQUIPMENT)}\n`;
+  out += `  Skills    : ${fmt(player.skill_points * POINTS_PER_SKILL)}\n`;
+  out += `  Fantomon  : ${fmt(player.phantom_points * POINTS_PER_PHANTOMON)}\n`;
+  out += `  Reliquias : ${fmt(player.relic_points * POINTS_PER_RELIC)}\n\n`;
+
+  out += "===== HITOS DE TEMPORADA =====\n\n";
+  out += `  ${"★".padStart(4)} ${"Pts".padStart(7)}  ${"Recompensa".padEnd(22)} Estado\n`;
+  out += "  " + "-".repeat(55) + "\n";
+
+  let ultimoAlcanzado = null, proximo = null;
+  for (const m of MILESTONES) {
+    const alc = cultivoFinal >= m.pts;
+    if (alc) { ultimoAlcanzado = m; } else if (!proximo) { proximo = m; }
+    const estado = alc ? "✅" : "❌";
+    const tag    = m.tag ? `  ← ${m.tag}` : "";
+    out += `  ${String(m.stars).padStart(3)}★ ${fmt(m.pts).padStart(7)}  ${m.reward.padEnd(22)} ${estado}${tag}\n`;
+  }
+  out += "\n";
+  if (ultimoAlcanzado) out += `  📍 Llegás a ${ultimoAlcanzado.stars}★ (${ultimoAlcanzado.reward})\n`;
+  if (proximo)         out += `  🎯 Próximo hito: ${proximo.stars}★ — ${proximo.reward} (${fmt(proximo.pts)} pts)\n`;
+  out += "\n";
+
+  out += "===== RECOMENDACIÓN =====\n\n";
+  const objPts = TARGETS[objetivoSel] || 11800;
+  if (cultivoFinal < objPts)
+    out += `  ⚠ Te faltan ${fmt(objPts - cultivoFinal)} pts para ${objetivoSel}★\n\n`;
+  for (const linea of recomendaciones) out += `  ${linea}\n`;
+
+  document.getElementById("resultado").textContent = out;
+  guardarDatos();
+}
+
+function copiarResultados() {
+  const texto = document.getElementById("resultado").textContent;
+  navigator.clipboard.writeText(texto).catch(() => {});
+}
+
+// localStorage save/load
+const FIELDS = ["Nivel","EXP_actual","EXP_h","Arma","Guantes","Casco","Armadura","Botas",
+                "Skills","Fantomon","Reliquias","Oro","Mineral","Esencia","Golosinas","Arena_gris",
+                "Oro_h","Mineral_h","Esencia_h","Arena_h","Golosinas_h","Dias","Horas","Dawnium","Energia_actual"];
+
+function guardarDatos() {
+  const datos = {};
+  FIELDS.forEach(id => { datos[id] = document.getElementById(id).value; });
+  localStorage.setItem("sxs_data", JSON.stringify(datos));
+}
+
+function cargarDatos() {
+  const raw = localStorage.getItem("sxs_data");
+  if (!raw) return;
+  try {
+    const datos = JSON.parse(raw);
+    FIELDS.forEach(id => { if (datos[id] !== undefined) document.getElementById(id).value = datos[id]; });
+  } catch(e) {}
+}
+
+window.addEventListener("load", cargarDatos);
+</script>
+</body>
+</html>
